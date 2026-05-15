@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { Sidebar } from "@/components/sidebar";
 import { PremiumProvider } from "@/lib/premium-context";
 import { GlobalPremiumModal } from "@/components/premium-modal";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,6 +44,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* LemonSqueezy overlay checkout script */}
+        <Script
+          src="https://app.lemonsqueezy.com/js/lemon.js"
+          strategy="lazyOnload"
+        />
         <ThemeProvider>
           <PremiumProvider>
             <GlobalPremiumModal />
