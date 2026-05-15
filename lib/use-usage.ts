@@ -1,54 +1,54 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { usePremium } from "@/lib/premium-context";
 
-const DAILY_LIMIT = 3;
 const STORAGE_KEY = "toolsuite_usage";
+const FREE_LIMIT = 3;
 
 interface UsageData {
   count: number;
-  date: string;
+  date: string; // YYYY-MM-DD
 }
 
-function getToday(): string {
-  return new Date().toISOString().split("T")[0];
+function today(): string {
+  return new Date().toISOString().slice(0, 10);
 }
 
 function getUsage(): UsageData {
-  if (typeof window === "undefined") return { count: 0, date: getToday() };
+  if (typeof window === "undefined") return { count: 0, date: today() };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { count: 0, date: getToday() };
+    if (!raw) return { count: 0, date: today() };
     const data: UsageData = JSON.parse(raw);
-    if (data.date !== getToday()) return { count: 0, date: getToday() };
+    if (data.date !== today()) return { count: 0, date: today() };
     return data;
   } catch {
-    return { count: 0, date: getToday() };
+    return { count: 0, date: today() };
   }
 }
 
-function setUsage(data: UsageData) {
+function saveUsage(data: UsageData) {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
+/**
+ * trackUse() — call before each conversion.
+ * Returns true  → proceed (under free limit)
+ * Returns false → limit hit, premium modal opened, block the action
+ */
 export function useUsage() {
-  const [showPremium, setShowPremium] = useState(false);
+  const { openPremium } = usePremium();
 
-  const trackUse = useCallback((): boolean => {
+  function trackUse(): boolean {
     const usage = getUsage();
-    const newCount = usage.count + 1;
-    setUsage({ count: newCount, date: getToday() });
-    if (newCount > DAILY_LIMIT) {
-      setShowPremium(true);
+    if (usage.count >= FREE_LIMIT) {
+      openPremium();
       return false;
     }
+    saveUsage({ count: usage.count + 1, date: today() });
     return true;
-  }, []);
+  }
 
-  const dismissPremium = useCallback(() => {
-    setShowPremium(false);
-  }, []);
-
-  return { trackUse, showPremium, dismissPremium };
+  return { trackUse };
 }

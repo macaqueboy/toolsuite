@@ -4,6 +4,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/header";
 import { Sidebar } from "@/components/sidebar";
+import { PremiumProvider } from "@/lib/premium-context";
+import { GlobalPremiumModal } from "@/components/premium-modal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,13 +44,16 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider>
-          <Header />
-          <div className="flex flex-1 overflow-hidden">
-            <aside className="hidden lg:block w-56 border-r border-border overflow-y-auto shrink-0">
-              <Sidebar />
-            </aside>
-            <main className="flex-1 overflow-y-auto">{children}</main>
-          </div>
+          <PremiumProvider>
+            <GlobalPremiumModal />
+            <Header />
+            <div className="flex flex-1 overflow-hidden">
+              <aside className="hidden lg:block w-56 border-r border-border overflow-y-auto shrink-0">
+                <Sidebar />
+              </aside>
+              <main className="flex-1 overflow-y-auto">{children}</main>
+            </div>
+          </PremiumProvider>
         </ThemeProvider>
       </body>
     </html>

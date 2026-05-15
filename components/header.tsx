@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Sidebar } from "@/components/sidebar";
 import Link from "next/link";
+import { usePremium } from "@/lib/premium-context";
 
 export function Header() {
   const { theme, toggle } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { openPremium } = usePremium();
 
   return (
     <>
@@ -25,12 +27,15 @@ export function Header() {
           ToolSuite
         </Link>
         <div className="flex-1" />
-        <Link href="/#premium">
-          <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-            <Crown className="size-3.5" />
-            Go Premium
-          </Button>
-        </Link>
+        <Button
+          variant="outline"
+          size="sm"
+          className="gap-1.5 text-xs"
+          onClick={openPremium}
+        >
+          <Crown className="size-3.5" />
+          Go Premium
+        </Button>
         <Button
           variant="ghost"
           size="icon-sm"

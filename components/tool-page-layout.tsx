@@ -5,8 +5,7 @@ import Link from "next/link";
 import { tools } from "@/lib/tools";
 import { generateJsonLd } from "@/lib/json-ld";
 import { AdSlot } from "@/components/tool-ui";
-import { PremiumModal } from "@/components/premium-modal";
-import { useUsage } from "@/lib/use-usage";
+import { usePremium } from "@/lib/premium-context";
 
 interface ToolPageLayoutProps {
   slug: string;
@@ -25,14 +24,12 @@ export function ToolPageLayout({
   howItWorks,
   faq,
 }: ToolPageLayoutProps) {
-  const { showPremium, dismissPremium } = useUsage();
   const jsonLd = generateJsonLd(slug);
 
   const related = tools.filter((t) => t.slug !== slug).slice(0, 4);
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
-      <PremiumModal open={showPremium} onDismiss={dismissPremium} />
 
       {jsonLd && (
         <script
