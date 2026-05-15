@@ -9,7 +9,7 @@ export function generateJsonLd(slug: string) {
     "@type": "WebApplication",
     name: tool.name,
     description: tool.description,
-    url: `https://toolsuite.dev/${tool.slug}`,
+    url: `https://tools.galeia.top/${tool.slug}`,
     applicationCategory: "UtilityApplication",
     operatingSystem: "Any",
     offers: {

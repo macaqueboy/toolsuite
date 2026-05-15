@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://toolsuite.dev";
+  const baseUrl = "https://tools.galeia.top";
 
   const tools = [
     "pdf-to-markdown",

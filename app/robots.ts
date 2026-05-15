@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://toolsuite.dev/sitemap.xml",
+    sitemap: "https://tools.galeia.top/sitemap.xml",
   };
 }

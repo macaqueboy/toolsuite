@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   description:
     "Free online tools for converting PDF, Markdown, HTML, JSON, YAML, CSV, and more. All processing happens in your browser — your files never leave your device.",
-  metadataBase: new URL("https://toolsuite.dev"),
+  metadataBase: new URL("https://tools.galeia.top"),
   openGraph: {
     type: "website",
     siteName: "ToolSuite",
